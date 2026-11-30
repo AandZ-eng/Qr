@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="ms-sp-authoring-source" content="agent">
-  <title>A&Z Girls Fashion</title>
+  <title>A&Z للأزياء النسائية</title>
 <style>
     :root {
       --bg: #090909;
@@ -157,6 +157,79 @@
       outline: none;
     }
 
+    button.link {
+      width: 100%;
+      border-width: 1px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .phone-dialog {
+      width: min(calc(100% - 28px), 420px);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 18px;
+      background: #111;
+      color: var(--text);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .phone-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(3px);
+    }
+
+    .phone-dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .phone-dialog-title {
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .phone-dialog-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .phone-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .phone-option {
+      display: block;
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(217, 166, 46, 0.07);
+      color: var(--text);
+      text-decoration: none;
+      direction: ltr;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .phone-option:hover,
+    .phone-option:focus-visible {
+      border-color: var(--gold);
+      background: rgba(217, 166, 46, 0.16);
+      outline: none;
+    }
+
     .icon {
       width: 42px;
       height: 42px;
@@ -180,22 +253,20 @@
     .text-wrap {
       min-width: 0;
       flex: 1;
+      text-align: start;
     }
 
     .label,
     .hint {
       font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
-    }
-
-    .label {
       font-weight: 700;
       font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
     }
 
     .hint {
       margin-top: 2px;
-      font-size: 12px;
-      color: #c7c7c7;
       direction: ltr;
       text-align: left;
       white-space: nowrap;
@@ -230,97 +301,119 @@
     <p class="tag" data-i18n="tag">كل ما تحتاجينه من A & Z<br>ملابس • أحذية • حقائب • إكسسوارات</p>
 
     <section class="links" aria-label="روابط التواصل" aria-live="polite">
-      <a class="link" href="https://wa.me/201113041491" target="_blank" rel="noreferrer">
+      <button class="link" type="button" data-phone-action="whatsapp" aria-haspopup="dialog">
         <span class="icon" aria-label="واتساب">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.3 14.7L2.4 22l5.5-1.4A10 10 0 1 0 12 2Zm0 2a7.8 7.8 0 0 1 0 15.6 7.7 7.7 0 0 1-3.7-.9l-.5-.3-3 .8.8-2.9-.3-.5A7.8 7.8 0 0 1 12 4Zm-3 3c-.3 0-.7.1-1 .5-.4.4-1.2 1.1-1.2 2.7 0 1.5 1.2 3 1.4 3.2.2.2 2.3 3.6 5.7 4.8 2.8 1 3.4.8 4 .7.6-.1 1.9-.8 2.1-1.6.3-.8.3-1.5.2-1.6-.1-.2-.4-.3-.8-.5l-1.9-.9c-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.4-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7l-.9-2.1c-.2-.5-.4-.5-.7-.5Z"/></svg>
         </span>
         <div class="text-wrap">
           <div class="label" data-i18n="whatsapp">واتساب</div>
-          <div class="hint">+20 111 304 1491</div>
         </div>
-      </a>
+      </button>
 
-      <a class="link" href="tel:+201113041491">
-        <span class="icon">TEL</span>
+      <button class="link" type="button" data-phone-action="call" aria-haspopup="dialog">
+        <span class="icon" data-i18n="telephoneIcon">هاتف</span>
         <div class="text-wrap">
           <div class="label" data-i18n="call">اتصل بنا</div>
-          <div class="hint">+20 111 304 1491</div>
         </div>
-      </a>
+      </button>
 
-      <a class="link" href="https://instagram.com/azgirlsfashion" target="_blank" rel="noreferrer">
+      <a class="link" href="https://www.instagram.com/azfashion2027/" target="_blank" rel="noreferrer">
         <span class="icon" aria-label="إنستغرام">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
         </span>
         <div class="text-wrap">
-          <div class="label">Instagram</div>
-          <div class="hint">@azgirlsfashion</div>
+          <div class="label" data-i18n="instagram">إنستغرام</div>
         </div>
       </a>
 
-      <a class="link" href="https://facebook.com/azgirlsfashion" target="_blank" rel="noreferrer">
+      <a class="link" href="https://www.facebook.com/Azfashion2027" target="_blank" rel="noreferrer">
         <span class="icon" aria-label="فيسبوك">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg>
         </span>
         <div class="text-wrap">
-          <div class="label">Facebook</div>
-          <div class="hint">A&Z Girls Fashion</div>
+          <div class="label" data-i18n="facebook">فيسبوك</div>
         </div>
       </a>
 
-      <a class="link" href="https://tiktok.com/@azgirlsfashion" target="_blank" rel="noreferrer">
-        <span class="icon" aria-label="تيك توك">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.1a6.2 6.2 0 0 1-3.8-1.3v8.4a5.6 5.6 0 1 1-5.6-5.6c.4 0 .8 0 1.2.1v3.1a2.6 2.6 0 1 0 1.4 2.4V2.5h3.1c.2 2 1.7 3.6 3.7 3.8v.8Z"/></svg>
-        </span>
-        <div class="text-wrap">
-          <div class="label">TikTok</div>
-          <div class="hint">@azgirlsfashion</div>
-        </div>
-      </a>
-
-      <a class="link" href="https://maps.google.com/?q=Dubai%20Mall" target="_blank" rel="noreferrer">
+      <a class="link" href="https://www.google.com/maps?q=29.9773214,31.095016&amp;z=17&amp;hl=ar" target="_blank" rel="noreferrer">
         <span class="icon" aria-label="الموقع">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
         </span>
         <div class="text-wrap">
           <div class="label" data-i18n="location">الموقع</div>
-          <div class="hint">Dubai, UAE</div>
+          <div class="hint" data-i18n="locationDetails"><bdi dir="ltr">29°58'38.4"N 31°05'42.1"E</bdi> - خرائط Google</div>
         </div>
       </a>
 
-      <a class="link" href="mailto:hello@azgirlsfashion.com">
+      <a class="link" href="mailto:ahmedmohsen@azfasion.com">
         <span class="icon">@</span>
         <div class="text-wrap">
           <div class="label" data-i18n="email">Email</div>
-          <div class="hint">hello@azgirlsfashion.com</div>
+          <div class="hint">ahmedmohsen@azfasion.com</div>
         </div>
       </a>
     </section>
+
+    <dialog class="phone-dialog" id="phoneDialog">
+      <div class="phone-dialog-header">
+        <div class="phone-dialog-title" id="phoneDialogTitle">اتصل بنا</div>
+        <button class="phone-dialog-close" id="phoneDialogClose" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="phone-options" id="phoneOptions"></div>
+    </dialog>
 
     <footer data-i18n="footer">© A&Z Girls Fashion</footer>
   </main>
 
   <script>
     const translations = {
-      title: { ar: 'A&Z GIRLS FASHION', en: 'A&Z GIRLS FASHION' },
+      title: { ar: 'A&Z للأزياء النسائية', en: 'A&Z GIRLS FASHION' },
       tag: {
         ar: 'كل ما تحتاجينه من A & Z<br>ملابس • أحذية • حقائب • إكسسوارات',
         en: 'Everything you need from A & Z<br>Clothes • Shoes • Bags • Accessories'
       },
       whatsapp: { ar: 'واتساب', en: 'WhatsApp' },
       call: { ar: 'اتصل بنا', en: 'Call Us' },
+      telephoneIcon: { ar: 'هاتف', en: 'TEL' },
+      instagram: { ar: 'إنستغرام', en: 'Instagram' },
+      facebook: { ar: 'فيسبوك', en: 'Facebook' },
       location: { ar: 'الموقع', en: 'Location' },
+      locationDetails: {
+        ar: '<bdi dir="ltr">29°58\'38.4"N 31°05\'42.1"E</bdi> - خرائط Google',
+        en: '<bdi dir="ltr">29°58\'38.4"N 31°05\'42.1"E</bdi> - Google Maps'
+      },
       email: { ar: 'البريد الإلكتروني', en: 'Email' },
-      footer: { ar: '© A&Z Girls Fashion', en: '© A&Z Girls Fashion' }
+      footer: { ar: '© A&Z للأزياء النسائية', en: '© A&Z Girls Fashion' }
     };
 
     const langToggle = document.getElementById('langToggle');
     const elements = [...document.querySelectorAll('[data-i18n]')];
+    const phoneDialog = document.getElementById('phoneDialog');
+    const phoneDialogTitle = document.getElementById('phoneDialogTitle');
+    const phoneDialogClose = document.getElementById('phoneDialogClose');
+    const phoneOptions = document.getElementById('phoneOptions');
+    const phoneNumbers = [
+      { international: '201016029039', display: '+20 101 602 9039' },
+      { international: '201113041491', display: '+20 111 304 1491' },
+      { international: '201018985239', display: '+20 101 898 5239' }
+    ];
+    const whatsappGroup = {
+      href: 'https://chat.whatsapp.com/GVpf2osLbbf992UZiL71yK',
+      label: { ar: 'جروب الواتساب', en: 'WhatsApp Group' }
+    };
+
+    let currentLanguage = 'ar';
 
     function setLanguage(lang) {
+      currentLanguage = lang;
       document.body.classList.toggle('lang-ar', lang === 'ar');
       document.body.classList.toggle('lang-en', lang === 'en');
       document.documentElement.lang = lang;
+      document.title = translations.title[lang];
+      document.querySelector('.links').setAttribute(
+        'aria-label',
+        lang === 'ar' ? 'روابط التواصل' : 'Contact links'
+      );
 
       elements.forEach((el) => {
         const key = el.dataset.i18n;
@@ -331,7 +424,58 @@
 
       langToggle.textContent = lang === 'ar' ? 'EN' : 'AR';
       langToggle.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
+      phoneDialogClose.setAttribute('aria-label', lang === 'ar' ? 'إغلاق' : 'Close');
     }
+
+    function openPhoneDialog(action) {
+      const isWhatsApp = action === 'whatsapp';
+      phoneDialogTitle.textContent = isWhatsApp
+        ? (currentLanguage === 'ar' ? 'تواصل معنا عبر واتساب' : 'Contact us on WhatsApp')
+        : (currentLanguage === 'ar' ? 'اتصل بنا' : 'Call us');
+
+      phoneOptions.replaceChildren();
+
+      if (isWhatsApp) {
+        const groupOption = document.createElement('a');
+        groupOption.className = 'phone-option';
+        groupOption.textContent = whatsappGroup.label[currentLanguage];
+        groupOption.href = whatsappGroup.href;
+        groupOption.target = '_blank';
+        groupOption.rel = 'noreferrer';
+        phoneOptions.appendChild(groupOption);
+      }
+
+      phoneNumbers.forEach((phone) => {
+        const option = document.createElement('a');
+        option.className = 'phone-option';
+        option.textContent = phone.display;
+        option.href = isWhatsApp
+          ? `https://wa.me/${phone.international}`
+          : `tel:+${phone.international}`;
+
+        if (isWhatsApp) {
+          option.target = '_blank';
+          option.rel = 'noreferrer';
+        }
+
+        phoneOptions.appendChild(option);
+      });
+
+      phoneDialog.showModal();
+    }
+
+    document.querySelectorAll('[data-phone-action]').forEach((button) => {
+      button.addEventListener('click', () => openPhoneDialog(button.dataset.phoneAction));
+    });
+
+    phoneDialogClose.addEventListener('click', () => phoneDialog.close());
+
+    phoneDialog.addEventListener('click', (event) => {
+      const rect = phoneDialog.getBoundingClientRect();
+      const inside = event.clientX >= rect.left && event.clientX <= rect.right
+        && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      if (!inside) phoneDialog.close();
+    });
 
     langToggle.addEventListener('click', () => {
       const currentLang = document.body.classList.contains('lang-en') ? 'en' : 'ar';
