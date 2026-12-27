@@ -30,7 +30,14 @@
       place-items: center;
       padding: 24px 14px;
       color: var(--text);
-      background: radial-gradient(circle at top, #2a1e0d 0%, #12100d 28%, #090909 70%, #000 100%);
+      background-color: #090909;
+      background-image:
+        linear-gradient(rgba(5, 6, 12, 0.42), rgba(5, 6, 12, 0.68)),
+        url("./new-year.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
     }
 
@@ -52,6 +59,7 @@
       padding: 28px 18px 18px;
       box-shadow: 0 24px 60px var(--shadow), inset 0 0 35px rgba(217, 166, 46, 0.07);
       position: relative;
+      z-index: 1;
     }
 
     .lang-switch {
@@ -87,7 +95,7 @@
     .logo {
       width: 170px;
       height: 170px;
-      margin: 0 auto 18px;
+      margin: 0 auto;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -95,6 +103,57 @@
       border: 3px solid var(--gold);
       box-shadow: 0 0 0 5px rgba(217, 166, 46, 0.12), 0 0 30px rgba(217, 166, 46, 0.22);
       overflow: hidden;
+    }
+
+    .logo-wrap {
+      position: relative;
+      width: 170px;
+      margin: 0 auto 18px;
+    }
+
+    .santa-hat {
+      position: absolute;
+      z-index: 1;
+      top: -20px;
+      right: 5px;
+      width: 66px;
+      height: 52px;
+      transform: rotate(17deg);
+    }
+
+    .santa-hat::before {
+      position: absolute;
+      right: 3px;
+      bottom: 8px;
+      width: 58px;
+      height: 43px;
+      content: "";
+      background: linear-gradient(145deg, #f04444, #a90f20);
+      clip-path: polygon(8% 100%, 100% 100%, 72% 0);
+    }
+
+    .santa-hat::after {
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      width: 63px;
+      height: 13px;
+      border-radius: 50%;
+      content: "";
+      background: #fff5e9;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .santa-hat span {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: 8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff5e9;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
     }
 
     .logo img {
@@ -209,6 +268,15 @@
       gap: 10px;
     }
 
+    .location-address {
+      margin: 0 0 12px;
+      line-height: 1.8;
+    }
+
+    .location-map-link {
+      direction: inherit;
+    }
+
     .phone-option {
       display: block;
       width: 100%;
@@ -287,15 +355,182 @@
       letter-spacing: 0.5px;
       font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
     }
+
+    .snowfall {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      left: var(--snow-x);
+      width: var(--snow-size);
+      height: var(--snow-size);
+      border-radius: 50%;
+      background: #fff;
+      opacity: var(--snow-opacity);
+      box-shadow: 0 0 7px rgba(210, 235, 255, 0.75);
+      animation: snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+      will-change: transform;
+    }
+
+    @keyframes snowfall {
+      to {
+        transform: translate3d(var(--snow-drift), 110vh, 0) rotate(360deg);
+      }
+    }
+
+    .santa-fleet {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .santa-flight {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      width: 330px;
+      height: 90px;
+      opacity: 0.9;
+      animation: santa-flight-left 32s linear -5s infinite;
+      will-change: transform;
+    }
+
+    .santa-flight svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 5px rgba(246, 217, 142, 0.45));
+    }
+
+    .santa-flight--second {
+      top: 112px;
+      width: 270px;
+      height: 74px;
+      opacity: 0.75;
+      animation: santa-flight-right 38s linear 11s infinite;
+    }
+
+    .santa-flight--second svg {
+      transform: scaleX(-1);
+    }
+
+    .santa-flight--third {
+      top: auto;
+      bottom: 20px;
+      width: 235px;
+      height: 65px;
+      opacity: 0.55;
+      animation: santa-flight-left 44s linear 22s infinite;
+    }
+
+    @keyframes santa-flight-left {
+      from { transform: translateX(calc(100vw + 110%)); }
+      to { transform: translateX(-110%); }
+    }
+
+    @keyframes santa-flight-right {
+      from { transform: translateX(-110%); }
+      to { transform: translateX(calc(100vw + 110%)); }
+    }
+
+    @media (max-width: 600px) {
+      .santa-flight {
+        top: 8px;
+        width: 225px;
+        height: 62px;
+      }
+
+      .santa-flight--second {
+        top: 74px;
+        width: 195px;
+        height: 54px;
+      }
+
+      .santa-flight--third {
+        bottom: 14px;
+        width: 170px;
+        height: 47px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snowfall,
+      .santa-fleet {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body class="lang-ar">
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="santa-fleet" id="santaFleet" aria-hidden="true">
+    <div class="santa-flight">
+      <svg viewBox="0 0 460 120" role="presentation">
+        <g fill="none" stroke="#f6d98e" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M143 69 C190 58 252 61 322 75" stroke-width="2"/>
+          <path d="M235 72 C267 65 292 68 322 75" stroke-width="2"/>
+          <path d="M18 105h74M127 105h68M268 105h62" stroke-width="1" stroke-dasharray="2 8" opacity=".6"/>
+        </g>
+
+        <g fill="#b87a00" stroke="#f6d98e" stroke-linecap="round" stroke-linejoin="round">
+          <g>
+            <ellipse cx="119" cy="68" rx="24" ry="12"/>
+            <path d="m104 65-10-16-13-5-9 5 11 5 9 19Z"/>
+            <ellipse cx="78" cy="47" rx="10" ry="7"/>
+            <path d="m71 45-9-2 8 6ZM83 41l-5-9m2 7 7-7m-9 8 5-11m18 35 7 18m7-5-1 17m15-34-7 18m-1-4 3 16" fill="none" stroke-width="3"/>
+            <path d="m74 40-2-11m0 6-8-6m10 3 5-9m-4 8 9-5m-8 7 1-11" fill="none" stroke-width="2"/>
+            <circle cx="76" cy="46" r="1.5" fill="#fff5e9" stroke="none"/>
+            <circle cx="69" cy="49" r="2.5" fill="#b3212d" stroke="none"/>
+          </g>
+          <g>
+            <ellipse cx="218" cy="70" rx="22" ry="11"/>
+            <path d="m204 67-9-15-12-4-8 5 10 4 8 17Z"/>
+            <ellipse cx="172" cy="51" rx="9" ry="6"/>
+            <path d="m166 49-8-2 7 5Zm11-6-4-8m2 6 6-6m-8 7 4-10m16 33 6 17m8-4-1 17m11-33-6 17m-1-3 3 16" fill="none" stroke-width="3"/>
+            <path d="m168 44-2-10m0 6-7-5m8 3 5-8m-4 7 8-4m-7 6 1-10" fill="none" stroke-width="2"/>
+            <circle cx="170" cy="50" r="1.5" fill="#fff5e9" stroke="none"/>
+            <circle cx="164" cy="53" r="2.5" fill="#b3212d" stroke="none"/>
+          </g>
+        </g>
+
+        <g>
+          <path d="M322 74h96l-11 19h-69q-16-3-16-19Z" fill="#a51e2c" stroke="#f6d98e" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M328 75q-20-9-14-25 15 7 21 25M325 68h81M338 91q20 15 68 7 16-3 18-12" fill="none" stroke="#f6d98e" stroke-width="4" stroke-linecap="round"/>
+          <path d="M348 72V53q0-5 6-5h38q6 0 6 5v19Z" fill="#6e1520" stroke="#f6d98e" stroke-width="2"/>
+          <path d="M363 48q0-14 13-14t13 14Z" fill="#fff5e9"/>
+          <circle cx="376" cy="32" r="9" fill="#efc69b"/>
+          <path d="m367 30 2-12q12-8 22 1l-3 13q-7-8-21-2Z" fill="#b3212d"/>
+          <path d="M382 19q8-5 12 2l-4 5-9-2Z" fill="#fff5e9"/>
+          <path d="M373 38q4 4 9 0l5 10h-18Z" fill="#fff5e9"/>
+          <path d="M334 104q13 10 46 8h35" fill="none" stroke="#f6d98e" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="361" cy="64" r="5" fill="#d9a62e"/>
+          <circle cx="383" cy="64" r="5" fill="#f6d98e"/>
+        </g>
+
+        <g fill="#f6d98e">
+          <path d="m276 34 3 7 7 2-7 3-3 7-3-7-7-3 7-2Zm146 14 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+        </g>
+      </svg>
+    </div>
+  </div>
   <main class="card">
     <button class="lang-switch" id="langToggle" type="button" aria-label="Switch to English">EN</button>
 
-    <div class="logo">
-      <img src="logo.png" alt="A&Z logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-      <span class="fallback">A&Z</span>
+    <div class="logo-wrap">
+      <div class="logo">
+        <img src="logo.png" alt="A&Z logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="fallback">A&Z</span>
+      </div>
+      <span class="santa-hat" aria-hidden="true"><span></span></span>
     </div>
 
     <h1 data-i18n="title">A&Z GIRLS FASHION</h1>
@@ -320,21 +555,21 @@
         </div>
       </button>
 
+      <a class="link" href="https://azs.business" target="_blank" rel="noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Zm3 0a4 4 0 0 1 8 0h-2a2 2 0 0 0-4 0H8ZM3 5h18v2H3V5Z"/></svg>
+        </span>
+        <div class="text-wrap">
+          <div class="label" data-i18n="shopOnline">تصفح منتجاتنا أونلاين</div>
+        </div>
+      </a>
+
       <a class="link" href="https://www.facebook.com/Azfashion2027" target="_blank" rel="noreferrer">
         <span class="icon" aria-label="فيسبوك">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg>
         </span>
         <div class="text-wrap">
           <div class="label" data-i18n="facebook">فيسبوك</div>
-        </div>
-      </a>
-
-      <a class="link" href="https://t.me/+JYCSrD8okn5mY2Y0" target="_blank" rel="noreferrer">
-        <span class="icon" aria-label="تلجرام">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 18.7 19c-.2 1.1-.8 1.4-1.6.9l-4.2-3.1-2 1.9c-.2.2-.4.4-.8.4l.3-4.3 7.8-7c.3-.3-.1-.5-.5-.2L7.1 13.7 3 12.4c-1-.3-1-1 .2-1.5L20.2 4c.8-.3 1.5.2 1.2-.4Z"/></svg>
-        </span>
-        <div class="text-wrap">
-          <div class="label" data-i18n="telegram">تلجرام</div>
         </div>
       </a>
 
@@ -347,21 +582,15 @@
         </div>
       </a>
 
-      <a class="link" href="https://maps.google.com/?q=29.9773214,31.095016&amp;z=17" target="_blank" rel="noreferrer">
+      <button class="link" type="button" data-location-action aria-haspopup="dialog">
         <span class="icon" aria-label="الموقع">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
         </span>
         <div class="text-wrap">
           <div class="label" data-i18n="location">الموقع</div>
         </div>
-      </a>
+      </button>
 
-      <a class="link" href="mailto:ahmedmohsen@azfasion.com">
-        <span class="icon">@</span>
-        <div class="text-wrap">
-          <div class="label" data-i18n="email">Email</div>
-        </div>
-      </a>
     </section>
 
     <dialog class="phone-dialog" id="phoneDialog">
@@ -370,6 +599,10 @@
         <button class="phone-dialog-close" id="phoneDialogClose" type="button" aria-label="إغلاق">×</button>
       </div>
       <div class="phone-options" id="phoneOptions"></div>
+      <div id="locationDetails" hidden>
+        <p class="location-address" id="locationAddress"></p>
+        <a class="phone-option location-map-link" id="locationMapLink" href="https://maps.app.goo.gl/xx6brKsy6UZ8s1mp6" target="_blank" rel="noreferrer"></a>
+      </div>
     </dialog>
 
     <footer data-i18n="footer">© A&Z Girls Fashion</footer>
@@ -384,11 +617,10 @@
       },
       whatsapp: { ar: 'واتساب', en: 'WhatsApp' },
       call: { ar: 'اتصل بنا', en: 'Call Us' },
+      shopOnline: { ar: 'تصفح منتجاتنا أونلاين', en: 'Shop our products online' },
       instagram: { ar: 'إنستغرام', en: 'Instagram' },
       facebook: { ar: 'فيسبوك', en: 'Facebook' },
-      telegram: { ar: 'تلجرام', en: 'Telegram' },
       location: { ar: 'الموقع', en: 'Location' },
-      email: { ar: 'البريد الإلكتروني', en: 'Email' },
       footer: { ar: '© A&Z GIRLS FASHION', en: '© A&Z GIRLS FASHION' }
     };
 
@@ -398,6 +630,9 @@
     const phoneDialogTitle = document.getElementById('phoneDialogTitle');
     const phoneDialogClose = document.getElementById('phoneDialogClose');
     const phoneOptions = document.getElementById('phoneOptions');
+    const locationDetails = document.getElementById('locationDetails');
+    const locationAddress = document.getElementById('locationAddress');
+    const locationMapLink = document.getElementById('locationMapLink');
     const phoneNumbers = [
       { international: '201016029039', display: '+20 101 602 9039' },
       { international: '201113041491', display: '+20 111 304 1491' },
@@ -434,6 +669,8 @@
 
     function openPhoneDialog(action) {
       const isWhatsApp = action === 'whatsapp';
+      locationDetails.hidden = true;
+      phoneOptions.hidden = false;
       phoneDialogTitle.textContent = isWhatsApp
         ? (currentLanguage === 'ar' ? 'تواصل معنا عبر واتساب' : 'Contact us on WhatsApp')
         : (currentLanguage === 'ar' ? 'اتصل بنا' : 'Call us');
@@ -469,9 +706,26 @@
       phoneDialog.showModal();
     }
 
+    function openLocationDialog() {
+      phoneDialogTitle.textContent = currentLanguage === 'ar'
+        ? 'عنوان الفرع الأول'
+        : 'First branch address';
+      locationAddress.textContent = currentLanguage === 'ar'
+        ? 'حدائق الأهرام، البوابة الرابعة، شارع الجيش 26 ح'
+        : 'Hadayek Al Ahram, Gate 4, 26 H El Geish Street';
+      locationMapLink.textContent = currentLanguage === 'ar'
+        ? 'فتح على خرائط جوجل'
+        : 'Open in Google Maps';
+      phoneOptions.hidden = true;
+      locationDetails.hidden = false;
+      phoneDialog.showModal();
+    }
+
     document.querySelectorAll('[data-phone-action]').forEach((button) => {
       button.addEventListener('click', () => openPhoneDialog(button.dataset.phoneAction));
     });
+
+    document.querySelector('[data-location-action]').addEventListener('click', openLocationDialog);
 
     phoneDialogClose.addEventListener('click', () => phoneDialog.close());
 
@@ -486,6 +740,32 @@
       const currentLang = document.body.classList.contains('lang-en') ? 'en' : 'ar';
       setLanguage(currentLang === 'ar' ? 'en' : 'ar');
     });
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const santaFleet = document.getElementById('santaFleet');
+    const santaFlight = santaFleet.querySelector('.santa-flight');
+    if (!prefersReducedMotion) {
+      const secondFlight = santaFlight.cloneNode(true);
+      secondFlight.classList.add('santa-flight--second');
+      santaFleet.appendChild(secondFlight);
+
+      const thirdFlight = santaFlight.cloneNode(true);
+      thirdFlight.classList.add('santa-flight--third');
+      santaFleet.appendChild(thirdFlight);
+
+      const snowfall = document.getElementById('snowfall');
+      for (let index = 0; index < 42; index += 1) {
+        const snowflake = document.createElement('span');
+        snowflake.className = 'snowflake';
+        snowflake.style.setProperty('--snow-x', `${Math.random() * 100}%`);
+        snowflake.style.setProperty('--snow-size', `${3 + Math.random() * 5}px`);
+        snowflake.style.setProperty('--snow-duration', `${7 + Math.random() * 10}s`);
+        snowflake.style.setProperty('--snow-delay', `${Math.random() * -17}s`);
+        snowflake.style.setProperty('--snow-drift', `${Math.random() * 100 - 50}px`);
+        snowflake.style.setProperty('--snow-opacity', `${0.35 + Math.random() * 0.55}`);
+        snowfall.appendChild(snowflake);
+      }
+    }
 
     setLanguage('ar');
   </script>
